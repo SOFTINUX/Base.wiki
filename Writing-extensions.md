@@ -6,4 +6,6 @@ Any implementation of the `ExtCore.Infrastructure.Actions.IConfigureServicesActi
 
 # Permissions, claims and policies
 
-The names should be unique, so a permission is identified by a code (some text) and the origin extension. The claim value and policy name are unique because they gather the permission code, the origin extension assembly full name and the access level. To be redacted in detail later.
+An extension defines its list of permission codes. Claims and authorization policies are created in application from these values (at application startup, the extensions configuration (available permissions) is stored/updated to database).
+
+In your extensions controllers, use Authorize attribute from Security.Attributes. Then provide your permission code, extension assembly short name (without the version and culture stuff) and access level (read-only or read-write).
