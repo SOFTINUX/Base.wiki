@@ -19,10 +19,12 @@ Se référer à la page d'analyse détaillée Confluence.
     - [x] Réaliser les ViewModel (SignInViewodel), Controller (AcccountController) et vues (SignIn et AccessDenied), voir paragraphe "Eléments MVC" de l'analyse détaillée (page Confluence) qui définissent la vue de login et les actions associées.
     - [x] Activation de l'authentification dans l'application via 3 "actions" (cf analyse détaillée)
     - [x] Valider le login/logout/accès au dashboard que si loggué. A terminer (mise au carré + ergonomie)
-    - [ ] Réaliser la fourniture par les extensions d'une liste de {code, label} correspondant aux permissions que cette extension fournit. Cette liste servira, en lecture depuis la DB, à injecter les policies correspondant, deux par permission : la claim correspondant à la policy a sa valeur à l'UniqueId de la permission + "|RW" ou "|RO". Le test unitaire doit valider un exemple d'usage de l'attribut Authorize avec un nom de policy (une page d'administration de Security avec accès réservé au rôle admin). Tag à prévoir : login_and_policies_gathering.
+    - [ ] Faire fonctionner un attribut "Authorize" dans Extension 1
+      - [x] Implémenter Security.Attributes.Authorize qui ne crashe pas si la policy qu'il référence n'existe pas
+      - [ ] Paramétrer en DB (par un utilitaire TU) la permission "Admin" de "Extension 1" et l'association au role "Admin". vérifier que l'utilisateur "admin" a accès à la page et "user" a "access denied".
 - [ ] Issue [#7](https://github.com/OSAMES/Base/issues/7) : Initialisation des permissions par les extensions. 
     - [ ] Les extensions doivent pouvoir insérer des données en complément de DatabaseInitializer dans Security.
-Exemple typique : Extension1 va définir une permission extension1_admin et une autre extension1_user, chacune sera utilisée pour un élément de menu donné. On utilise la liste de données "permission" que fournit chaque extension, en ajoutant le fullname de l'assembly de l'extension.  
+Exemple typique : Extension1 va définir une permission extension1_admin et une autre extension1_user, chacune sera utilisée pour un élément de menu donné. On utilise la liste de données "permission" que fournit chaque extension, en ajoutant le "simple" name de l'assembly de l'extension.  
     - [ ] Prévoir l'insertion avec non duplication, quand l'application démarre (nouvelle interface IDatabaseInitialization avec système de priorités). 
     - [ ] Modifier l'extension Security pour qu'elle utilise cette interface pour appeler DatabaseInitializer, et le barebone pour qu'il aggrège les initialisations.
 - [ ] Issue [#8](https://github.com/OSAMES/Base/issues/8) : Activation des menus selon les permissions propres à chaque extension :
