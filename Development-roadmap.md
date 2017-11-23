@@ -10,7 +10,7 @@ This is the indicative development roadmap.
 - [x] Module applicatif d'inserts d'initialisation de la DB Security (rôles, groupes, permissions, utilisateurs)
 - [x] Module de calcul des permissions finales d'un utilisateur + test unitaire. Correction oubli. Tags permission_manager, permission_manager_2, user_manager_login.
 - [x] Mise à jour ExtCore 3.1.0
-- [ ] Issue [#1](https://github.com/OSAMES/Base/issues/1) : Réalisation des parties manquantes dans le module Security, et de la partie MVC.
+- [ ] Issue [#4](https://github.com/SOFTINUX/Base/issues/4) : Réalisation des parties manquantes dans le module Security, et de la partie MVC.
 Scope : page de login, l'authentification, si on est loggué on va sur le dashboard avec un message d'accueil.
 Se référer à la page d'analyse détaillée Confluence.
     - [x] Réaliser notre UserManager (projet Security)
@@ -20,15 +20,15 @@ Se référer à la page d'analyse détaillée Confluence.
     - [ ] Faire fonctionner un attribut "Authorize" dans Extension 1
       - [x] Implémenter Security.Attributes.Authorize qui ne crashe pas si la policy qu'il référence n'existe pas
       - [ ] Paramétrer en DB (par un utilitaire TU) la permission "Admin" de "Extension 1" et l'association au role "Admin". vérifier que l'utilisateur "admin" a accès à la page et "user" a "access denied".
-- [ ] Issue [#7](https://github.com/OSAMES/Base/issues/7) : Initialisation des permissions par les extensions. 
+- [ ] Issue [#10](https://github.com/SOFTINUX/Base/issues/10) : Initialisation des permissions par les extensions. 
     - [ ] Les extensions doivent pouvoir insérer des données en complément de DatabaseInitializer dans Security.
 Exemple typique : Extension1 va définir une permission extension1_admin et une autre extension1_user, chacune sera utilisée pour un élément de menu donné. On utilise la liste de données "permission" que fournit chaque extension, en ajoutant le "simple" name de l'assembly de l'extension.  
     - [ ] Prévoir l'insertion avec non duplication, quand l'application démarre (nouvelle interface IDatabaseInitialization avec système de priorités). 
     - [ ] Modifier l'extension Security pour qu'elle utilise cette interface pour appeler DatabaseInitializer, et le barebone pour qu'il aggrège les initialisations.
-- [ ] Issue [#8](https://github.com/OSAMES/Base/issues/8) : Activation des menus selon les permissions propres à chaque extension : utiliser Security.Common.AuthorizeAttribute pour chaque MenuItem et les interpréter dans le Barebone.
-- [ ] Issue [#6](https://github.com/OSAMES/Base/issues/6) : outil de versioning (numéro de version + tag git)
-- [ ] Issue [#9](https://github.com/OSAMES/Base/issues/9) : Test de la fonctionnalité de migration EF car on va avoir des modifications DB à gérer. Réaliser les fichiers de la migration initiale et des migrations suivantes quand le besoin s'en fait sentir.
-- [ ] Issue [#10](https://github.com/OSAMES/Base/issues/10) : Réaliser, dans le dashboard, menu Administration>Extensions, une page de gestion des extensions installées (lister, réinitialiser, désactiver, activer). Faire l'analyse détaillée, l'idée est de dire à ExtCore de ne pas charger d'extensions du sous-répertoire, et y stocker les extensions désactivées. Voir <https://github.com/ExtCore/ExtCore/issues/44> et l'issue [#10](../issues/10) car c'est mieux décrit qu'ici, l'ensemble des choses à faire.
+- [ ] Issue [#8](https://github.com/SOFTINUX/Base/issues/8) : Activation des menus selon les permissions propres à chaque extension : utiliser Security.Common.AuthorizeAttribute pour chaque MenuItem et les interpréter dans le Barebone.
+- [ ] Issue [#11](https://github.com/SOFTINUX/Base/issues/11) : outil de versioning (numéro de version + tag git)
+- [ ] Issue [#8](https://github.com/SOFTINUX/Base/issues/8) : Test de la fonctionnalité de migration EF car on va avoir des modifications DB à gérer. Réaliser les fichiers de la migration initiale et des migrations suivantes quand le besoin s'en fait sentir.
+- [ ] Issue [#7](https://github.com/SOFTINUX/Base/issues/7) : Réaliser, dans le dashboard, menu Administration>Extensions, une page de gestion des extensions installées (lister, réinitialiser, désactiver, activer). Faire l'analyse détaillée, l'idée est de dire à ExtCore de ne pas charger d'extensions du sous-répertoire, et y stocker les extensions désactivées. Voir <https://github.com/ExtCore/ExtCore/issues/44> et l'issue [#10](../issues/10) car c'est mieux décrit qu'ici, l'ensemble des choses à faire.
 - [ ] Réalisation d'un rendu de page selon le droit RO ou RW. Dans le projet Infrastructure, créer une classe abstraite ViewModelBase avec une propriété bool ReadOnly qui sera positionnée par le controller. Il sera la base de tous les ViewModels.
 - [ ] Réalisation du code de sauvegarde de la page/contrôle que bien RW
 - [ ] Analyse complémentaire des modules à réaliser
