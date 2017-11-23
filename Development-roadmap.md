@@ -1,7 +1,5 @@
 This is the indicative development roadmap.
 
-FIXME use new issues of current project instead of old project.
-
 - [x] Analyse globale (entités, principes)
 - [x] Implémentation des entités
 - [x] Implémentation des interfaces des repositories
