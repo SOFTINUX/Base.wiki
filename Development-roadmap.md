@@ -10,7 +10,7 @@ This is the indicative development roadmap.
 - [x] Module applicatif d'inserts d'initialisation de la DB Security (rôles, groupes, permissions, utilisateurs)
 - [x] Module de calcul des permissions finales d'un utilisateur + test unitaire. Correction oubli. Tags permission_manager, permission_manager_2, user_manager_login.
 - [x] Mise à jour ExtCore 3.1.0
-- [ ] Issue [#4](https://github.com/SOFTINUX/Base/issues/4) : Réalisation des parties manquantes dans le module Security, et de la partie MVC.
+- [x] Issue [#4](https://github.com/SOFTINUX/Base/issues/4) : Réalisation des parties manquantes dans le module Security, et de la partie MVC.
 Scope : page de login, l'authentification, si on est loggué on va sur le dashboard avec un message d'accueil.
 Se référer à la page d'analyse détaillée Confluence.
     - [x] Réaliser notre UserManager (projet Security)
