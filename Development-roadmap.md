@@ -23,9 +23,10 @@ Se référer à la page d'analyse détaillée Confluence.
 - [ ] Issue [#9](https://github.com/SOFTINUX/Base/issues/9) : Activation des menus selon les permissions propres à chaque extension : utiliser Security.Common.AuthorizeAttribute pour chaque MenuItem et les interpréter dans le Barebone.
 - [ ] Issue [#11](https://github.com/SOFTINUX/Base/issues/11) : outil de versioning (numéro de version + tag git)
 - [x] Issue [#8](https://github.com/SOFTINUX/Base/issues/8) : Test de la fonctionnalité de migration EF car on va avoir des modifications DB à gérer. Réaliser les fichiers de la migration initiale et des migrations suivantes quand le besoin s'en fait sentir.
-- [ ] Issue [#7](https://github.com/SOFTINUX/Base/issues/7) : Réaliser, dans le dashboard, menu Administration>Extensions, une page de gestion des extensions installées (lister, réinitialiser, désactiver, activer). Faire l'analyse détaillée, l'idée est de dire à ExtCore de ne pas charger d'extensions du sous-répertoire, et y stocker les extensions désactivées. Voir <https://github.com/ExtCore/ExtCore/issues/44> et l'issue [#10](../issues/10) car c'est mieux décrit qu'ici, l'ensemble des choses à faire.
+
 - [ ] Analyse complémentaire des modules à réaliser
-- [ ] Issue [#19] Interface d'administration dans le projet Security.
+- [ ] Issue [#19](https://github.com/SOFTINUX/Base/issues/197) Interface d'administration dans le projet Security.
 
 2e étape
 - [ ] Réflexion sur l'internationalisation et implémentation
+- [ ] Issue [#7](https://github.com/SOFTINUX/Base/issues/7) : Gestion dynamique des extensions. Prévoir une réunion. Réaliser, dans le dashboard, menu Administration>Extensions, une page de gestion des extensions installées (lister, réinitialiser, désactiver, activer). Faire l'analyse détaillée, l'idée est de dire à ExtCore de ne pas charger d'extensions du sous-répertoire, et y stocker les extensions désactivées. Voir <https://github.com/ExtCore/ExtCore/issues/44> et l'issue [#10](../issues/10) car c'est mieux décrit qu'ici, l'ensemble des choses à faire.
