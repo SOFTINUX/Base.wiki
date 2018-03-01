@@ -9,7 +9,7 @@ Menu items (of a menu group) are ordered by position.
 # Providing additional configuration to web application
 Any implementation of the `ExtCore.Infrastructure.Actions.IConfigureServicesAction` interface allows you to define your injections to the web application services container. Please use Priority above 1000, the values below are reserved to project.
 
-# Permissions, claims and policies
+# Permissions, claims and policies - not up-to-date, TO REWRITE
 
 An extension defines its list of permission codes.
 
