@@ -9,12 +9,16 @@ Menu items (of a menu group) are ordered by position.
 # Providing additional configuration to web application
 Any implementation of the `ExtCore.Infrastructure.Actions.IConfigureServicesAction` interface allows you to define your injections to the web application services container. Please use Priority above 1000, the values below are reserved to project.
 
-# Permissions, claims and policies - not up-to-date, TO REWRITE
+# Permissions, Scopes and Claims
+Our application uses claims to grant access to protected pages.
 
-An extension defines its list of permission codes.
+An extension defines its scope (assembly simple name) so that the Admin, Write and Read permissions are granted by scope. There is also the global scope that is named "Security".
 
-Claims and authorization policies are created in application from these values (at application installation (that we'll handle later, for now we have a REST API to update database), the extensions configuration (available permissions) is stored/updated to database).
+In administration interface you can manage how the permissions are granted.
 
-In your extensions controllers, use `Authorize `attribute from `Infrastructure.Attributes`. Then provide your permission code, extension assembly short name (without the version and culture stuff) and access level (read-only or read-write).
+In your extensions controllers, use `PermissionRequirementAttribute` attribute from `Infrastructure.Attributes`. Then provide the permission level (see `Infrastructure.Enums.Permission`enumeration) and scope (extension assembly short name without the version and culture stuff).
+
+A custom claim of type Permission will be created for every scope, its value being the highest permission level.
+For example, if the "Write" and "Read" checkboxes are checked for a given scope in administration page, the highest granted permission level is "Write" and the claim will have "Write" value.
 
 You will be able to use it to filter menu items too (work in progress, issue [#9](https://github.com/SOFTINUX/Base/issues/9)).
