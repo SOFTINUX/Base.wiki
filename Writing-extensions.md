@@ -16,7 +16,7 @@ An extension defines its scope (assembly simple name) so that the Admin, Write a
 
 In administration interface you can manage how the permissions are granted.
 
-In your extensions controllers, use `PermissionRequirementAttribute` attribute from `Infrastructure.Attributes`. Then provide the permission level (see `Infrastructure.Enums.Permission`enumeration) and scope (extension assembly short name without the version and culture stuff).
+In your extensions controllers, use `PermissionRequirementAttribute` or `AnyPermissionRequirementAttribute` attribute from `Infrastructure.Attributes`. Then provide the permission level (see `Infrastructure.Enums.Permission`enumeration) and scope (extension assembly short name without the version and culture stuff).
 
 A custom claim of type Permission will be created for every scope, its value being the highest permission level.
 For example, if the "Write" and "Read" checkboxes are checked for a given scope in administration page, the highest granted permission level is "Write" and the claim will have "Write" value.
