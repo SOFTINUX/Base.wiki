@@ -1,5 +1,7 @@
 # Basics
-In extension project, a class should implement the `Infrastructure.IExtensionMetadata` interface, so that the application knows what the extension provides in matter of display (menu items)...
+In your extension project, a class should implement the `Infrastructure.IExtensionMetadata` interface, so that the application knows what the extension provides in matter of display (menu items)...
+
+Your controllers should inherit from `Infrastructure.ControllerBase` so that you have access to storage layer (`IStorage`) and optionally logging (`ILoggerFactory`).
 
 # Menu groups and menu items
 Menu groups are ordered by position then alphabetically. They're not displayed if they contain no menu items.
