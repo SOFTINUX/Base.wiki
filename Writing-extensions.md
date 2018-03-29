@@ -1,7 +1,15 @@
 # Basics
+## Extensions interface
 In your extension project, a class should implement the `Infrastructure.IExtensionMetadata` interface, so that the application knows what the extension provides in matter of display (menu items)...
 
+## Controllers
 Your controllers should inherit from `Infrastructure.ControllerBase` so that you have access to storage layer (`IStorage`) and optionally logging (`ILoggerFactory`).
+
+## Logging
+When you need logging, use `ILoggerFactory` from your controller and instantiate a private logger in your class with 
+`ILogger _logger = _loggerFactory.CreateLogger(GetType().FullName);`
+
+Then you can adjust log level in app's configuration.
 
 # Menu groups and menu items
 Menu groups are ordered by position then alphabetically. They're not displayed if they contain no menu items.
