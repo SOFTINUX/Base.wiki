@@ -1,6 +1,11 @@
 # Basics
-## Extensions interface
+## Extensions common interface
 In your extension project, a class should implement the `Infrastructure.IExtensionMetadata` interface, so that the application knows what the extension provides in matter of display (menu items)...
+
+### Menu groups and menu items
+Menu groups are ordered by position then alphabetically. They're not displayed if they contain no menu items.
+The first occurrence of a menu group defines the associated icon.
+Menu items (of a menu group) are ordered by position.
 
 ## Controllers
 Your controllers should inherit from `Infrastructure.ControllerBase` so that you have access to storage layer (`IStorage`) and optionally logging (`ILoggerFactory`).
@@ -10,11 +15,6 @@ When you need logging, use `ILoggerFactory` from your controller and instantiate
 `ILogger _logger = _loggerFactory.CreateLogger(GetType().FullName);`
 
 Then you can adjust log level in app's configuration.
-
-# Menu groups and menu items
-Menu groups are ordered by position then alphabetically. They're not displayed if they contain no menu items.
-The first occurrence of a menu group defines the associated icon.
-Menu items (of a menu group) are ordered by position.
 
 # Providing additional configuration to web application
 Any implementation of the `ExtCore.Infrastructure.Actions.IConfigureServicesAction` interface allows you to define your injections to the web application services container. Please use Priority above 1000, the values below are reserved to project.
