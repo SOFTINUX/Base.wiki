@@ -5,7 +5,7 @@ Then copy basedb.sqlite from `/WebApplication` to `/Tests/Artefacts`.
 
 Each time you run one or several tests, the database is copied from `/Tests/Artefacts/basedb.sqlite` to `/Tests/WorkDir/basedb_tests.sqlite` and this database is used.
 
-# ExtCore context
+# ExtCore context - _Obsolete, to be rewritten_
 
 We use the standard xUnit way to create a tests shared context (see `BaseTest.Common.DatabaseFixture`) but we have to configure the Entity Framework db context, which database provider to use... Using ExtCore requires some configuration to be able to perform unit testings since there is no application services container and I wanted things to remain simple.
 
