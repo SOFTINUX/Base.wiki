@@ -1,6 +1,6 @@
 Welcome to the Base wiki!
 
-# [Documenation](https://softinux-base.readthedocs.io/en/latest/index.html)
+# [Documentation](https://softinux-base.readthedocs.io/en/latest/index.html)
 
 ---
 **Obsolete**
